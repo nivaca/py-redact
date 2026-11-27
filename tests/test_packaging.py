@@ -108,3 +108,24 @@ def test_the_appimage_takes_the_locked_versions(tmp_path):
     locked = {p["name"]: p["version"] for p in lock["package"]}
     wanted = bundle.locked(tmp_path).read_text().split()
     assert f"pymupdf=={locked['pymupdf']}" in wanted and f"pyside6-essentials=={locked['pyside6-essentials']}" in wanted
+
+
+def test_keep_in_dist(tmp_path):
+    """dist/ keeps the newest source package and ZIP, in place of older ones; anything else there stays."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("release", ROOT / "tools" / "release.py")
+    release = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(release)
+    out = tmp_path / "build" / "release"
+    out.mkdir(parents=True)
+    for made, _ in release.KEPT:
+        (tmp_path / made).write_text("new")
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "py_redact-0.0.1.tar.gz").write_text("old")
+    (dist / "py-redact-0.0.1.zip").write_text("old")
+    (dist / "py-redact-0.0.1-1.fc45.noarch.rpm").write_text("rpm")
+    assert release.keep_in_dist(tmp_path) == 0
+    names = sorted(p.name for p in dist.iterdir())
+    assert names == sorted(["py-redact-0.0.1-1.fc45.noarch.rpm", Path(release.SDIST).name, Path(release.ZIP).name])
