@@ -83,7 +83,6 @@ en los paquetes.
 | [Inkscape](https://inkscape.org/) | 1.4 | GPL-2.0-or-later | Convierte el SVG del icono en archivos PNG (`tools/icons.py`). |
 | [Git](https://git-scm.com/) | | GPL-2.0-only | Control de versiones. |
 | [GitHub CLI](https://cli.github.com/) (`gh`) | | MIT | Publica las versiones en GitHub. |
-| [tea](https://gitea.com/gitea/tea) | | MIT | Publica las versiones en Codeberg. |
 | GitHub Actions: [checkout](https://github.com/actions/checkout), [setup-python](https://github.com/actions/setup-python), [upload-artifact](https://github.com/actions/upload-artifact) | v7 | MIT | Corren los instaladores y las pruebas en Windows, macOS y Linux. |
 
 Los iconos
