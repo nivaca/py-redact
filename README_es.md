@@ -118,8 +118,9 @@ necesita internet y unos minutos) y lo añade al menú del sistema. No se
 compila nada, no hacen falta permisos de administrador y la configuración
 no se toca. Primero se instala Python 3.14 o posterior, si no está; luego
 se descarga `py-redact-VERSIÓN.zip` y se descomprime (o se clona el código).
-Los tres instaladores se corren con cada cambio del programa, en máquinas de
-GitHub con Windows, macOS y Linux, que luego corren las pruebas sobre el
+Los tres instaladores se corren en máquinas de GitHub (el de Linux con cada
+cambio del programa, los de Windows y macOS cuando se inician a mano), que
+luego corren las pruebas sobre el
 programa instalado, lo abren en la pantalla para censurar un documento y
 guardan imágenes de ello (`.github/smoke.py`), y lo desinstalan
 (`.github/workflows/installers.yml`).
@@ -631,7 +632,7 @@ procesadores haya (`-j N` lo cambia), primero los más lentos; así las corren
 también la publicación y el `%check` del RPM. `uv run pytest` las corre una
 tras otra.
 
-Hay 121 pruebas. Cubren la censura (de texto, imágenes, dibujos, anotaciones,
+Hay 122 pruebas. Cubren la censura (de texto, imágenes, dibujos, anotaciones,
 páginas giradas y archivos protegidos), la búsqueda y sus patrones, los
 códigos de censura, la información oculta, la configuración y la ventana,
 manejada como la manejaría un usuario: dibujando, moviendo y redimensionando
@@ -644,9 +645,14 @@ correr todas al construirse, con el Python y los paquetes de Fedora.
 Versión
 -------
 
-Esta es la versión 1.0.11 de py-redact. `py-redact --version` dice cuál está
+Esta es la versión 1.0.12 de py-redact. `py-redact --version` dice cuál está
 instalada.
 
+- 1.0.12:
+  - Las versiones se publican solo en GitHub. Cada versión se deposita
+    también en Zenodo, con un DOI. La publicación manda primero el RPM a
+    Copr, antes de la etiqueta, para que una construcción fallida la detenga
+    antes de publicar nada.
 - 1.0.11:
   - Cada versión firmada: cada archivo publicado va con su firma (`.asc`),
     con `SHA256SUMS` y su firma, y con la clave pública; la etiqueta

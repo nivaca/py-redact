@@ -7,7 +7,7 @@ is filled with a colour, or left empty, with a text over it if wanted.
 Nicolas Vaughan made it in November 2026, in a few days, as a companion
 to two other PDF programs of his, py-foliation (the page labels of a PDF)
 and py-imposition (imposition for printing), from which it took its shape.
-Here I explain how it was made, in twelve stages.
+Here I explain how it was made, in thirteen stages.
 
 It is free software, under the GNU General Public License, version 3 or
 later. The redaction is done by PyMuPDF (GNU AGPL 3) and the window by
@@ -314,10 +314,30 @@ signed, stops the release. The script and its tests came from py-pdftools,
 where I did this first. The tests sign with a key made for them, in a
 folder of their own, never with mine.
 
+13. Zenodo, and GitHub only
+---------------------------
+
+After the signing, the work went into how a release is made. Each release
+is now deposited on Zenodo, with the tree of the tag signed and the README
+as its description, so that it has a DOI and can be cited. The tests run in
+parallel, each file in a process of its own, and the RPM's `%check` runs
+them the same way: they take 9 seconds instead of 20. What a release
+publishes is made in `build/release/`, and only the RPM, the source package
+and the ZIP stay in `dist/`. The releases are now published on GitHub only:
+the Codeberg repository is no longer kept up to date, and the release script
+lost its steps for Codeberg. The release also sends the RPM to Copr first,
+and waits for its builds, before the tag is made and pushed; a build that
+fails there stops everything before anything is public. In Copr's build
+root the test of the signing failed: it made its gpg folder too deep, and
+the path of gpg-agent's socket was longer than a socket path may be. The
+test now makes its folders under `/tmp`. The tests on Windows and macOS run
+only when I start them by hand, and the Spanish texts say «línea de
+comandos» for the command line.
+
 Testing
 -------
 
-The program has 121 tests. They run with `uv run python tools/test.py`,
+The program has 122 tests. They run with `uv run python tools/test.py`,
 each test file in a process of its own, all at once. The tests of the redaction make
 documents with text, pictures, annotations, form fields, rotated pages and
 passwords, redact them, and read the result: what was under a mark must be
@@ -329,8 +349,9 @@ Spanish translation, and no other. The conversion to PDF/A and PDF/X is
 tested when pdf2iso is installed. Another test draws the pages through the
 processes of their own, and the installers are checked as far as Linux
 allows; the Linux installer was also run in a home folder made for the
-test. Since version 1.0.7 the three installers are also run on each change,
-on GitHub's machines with Windows, macOS and Linux, which then run the tests
+test. Since version 1.0.7 the three installers are also run on GitHub's
+machines, with Windows, macOS and Linux (since 1.0.12, Windows and macOS
+only when I start them by hand), which then run the tests
 against the program installed and uninstall it. The program had not run on
 Windows or macOS before, and this found three faults at once: the `chmod` of
 macOS refuses `--`, so the installer stopped halfway there; on Windows, an

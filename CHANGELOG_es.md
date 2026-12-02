@@ -4,10 +4,12 @@ Los cambios notables de py-redact. Las versiones publicadas, con sus
 ruedas, AppImages y RPM, están en
 [GitHub](https://github.com/nivaca/py-redact/releases).
 
-## Sin publicar
+## 1.0.12 — 2026-12-01
 
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya no
-  se mantiene al día.
+  se mantiene al día. `tools/release.py` manda primero el RPM fuente firmado
+  a Copr y espera sus construcciones, antes de la etiqueta y del envío, así
+  que una construcción fallida detiene la versión antes de publicar nada.
 
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
@@ -44,8 +46,18 @@ ruedas, AppImages y RPM, están en
   `SHA256SUMS` en `build/release/` (ya no en `dist/`), y el depósito de
   Zenodo en `build/zenodo/` (ya no en `dist/zenodo/`); los publica desde
   allí y al final borra ambas carpetas. `tools/bundle-appimage.py` escribe
-  por omisión en `build/release/`. En `dist/` solo queda la copia del RPM que
-  deja `packaging/build-rpm.sh`.
+  por omisión en `build/release/`. En `dist/` quedan la copia del RPM que
+  deja `packaging/build-rpm.sh` y el último paquete fuente y ZIP.
+- Las pruebas en Windows y macOS solo corren cuando el flujo de trabajo se
+  inicia a mano; un envío, una solicitud de cambios y la corrida semanal
+  prueban solo en Linux.
+- En español, «línea de comandos» (no «línea de órdenes»), en la
+  documentación, la interfaz y los manuales.
+- La prueba de la firma hace sus carpetas de gpg en `/tmp`: en el entorno de
+  construcción de Copr, la ruta del socket de gpg-agent era demasiado larga
+  y no se creaba ninguna clave.
+- `tools/bundle-appimage.py`: la prueba de humo corre la AppImage por su ruta
+  absoluta, para que encuentre un `--output` relativo.
 
 ## 1.0.11 — 2026-11-22
 

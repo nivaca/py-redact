@@ -114,8 +114,9 @@ the first time, and some minutes), and adds it to the menu of the system.
 Nothing is compiled, nothing needs administrator rights, and the settings
 are never touched. First install Python 3.14 or later, if it isn't there
 yet, then download `py-redact-VERSION.zip` and unpack it (or clone the
-source). The three installers are run on each change of the program, on
-machines of GitHub with Windows, macOS and Linux, which then run the tests
+source). The three installers are run on machines of GitHub (Linux on
+each change of the program, Windows and macOS when I start them by hand),
+which then run the tests
 against the program installed, open it on the screen to redact a document
 and keep pictures of it (`.github/smoke.py`), and uninstall it
 (`.github/workflows/installers.yml`).
@@ -610,7 +611,7 @@ processors (`-j N` changes that), the slowest first; the release and the
 RPM's `%check` run them so too. `uv run pytest` runs them one after the
 other.
 
-There are 121 tests. They cover the redaction (of text, pictures, drawings,
+There are 122 tests. They cover the redaction (of text, pictures, drawings,
 annotations, rotated pages, protected files), the search and its patterns,
 the redaction codes, the hidden information, the settings, and the window,
 driven as a user would drive it: drawing, moving and resizing marks with the
@@ -623,8 +624,13 @@ Fedora's own Python and packages.
 Version
 -------
 
-This is py-redact 1.0.11. `py-redact --version` says which one is installed.
+This is py-redact 1.0.12. `py-redact --version` says which one is installed.
 
+- 1.0.12:
+  - The releases are published on GitHub only. Each release is also
+    deposited on Zenodo, with a DOI. The release sends the RPM to Copr
+    first, before the tag, so that a failed build stops it before anything
+    is published.
 - 1.0.11:
   - Every release signed: each file published comes with its signature
     (`.asc`), with `SHA256SUMS` and its signature, and with the public key;
