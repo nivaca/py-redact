@@ -305,7 +305,7 @@ Uso
 ---
 
 Se abre un PDF con *Archivo ▸ Abrir* (Ctrl+O), soltándolo sobre la ventana
-o dándolo en la línea de órdenes, `py-redact archivo.pdf`. Si está
+o dándolo en la línea de comandos, `py-redact archivo.pdf`. Si está
 protegido, pide su contraseña. A la izquierda están las páginas, con los
 recuadros que tiene cada una; en el centro, la página; a la derecha, la
 lista de recuadros y el color y las páginas de los seleccionados.
