@@ -2,10 +2,12 @@
 
 All notable changes to py-redact. The releases, with their wheels,
 AppImages and RPMs, are on
-[Codeberg](https://codeberg.org/nivaca/py-redact/releases) and
 [GitHub](https://github.com/nivaca/py-redact/releases).
 
 ## Unreleased
+
+- Releases are published on GitHub only; the Codeberg repository is no
+  longer kept up to date.
 
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the

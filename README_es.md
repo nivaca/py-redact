@@ -81,9 +81,8 @@ Para guardar PDF/A o PDF/X, cualquiera de ellos necesita
 ### Conseguir el programa
 
 Cada versión está en las
-[versiones publicadas](https://github.com/nivaca/py-redact/releases), en
-GitHub y en [Codeberg](https://codeberg.org/nivaca/py-redact/releases), con
-estos archivos:
+[versiones publicadas](https://github.com/nivaca/py-redact/releases) de
+GitHub, con estos archivos:
 
     py-redact-VERSIÓN.zip                 el código fuente, en un zip, con los instaladores
     py-redact-VERSIÓN-x86_64.AppImage     la AppImage (Linux)
@@ -298,7 +297,7 @@ en ese Python, con PyMuPDF y PySide6 en las versiones de `uv.lock` (aquellas
 con las que corrieron las pruebas), hace con él una censura para asegurarse
 de que funciona y escribe la AppImage. `packaging/build-rpm.sh` construye el RPM con el Python
 y los paquetes de Fedora, corriendo todas las pruebas; `--sign` lo firma.
-`tools/release.py` hace todo eso y publica una versión en GitHub, Codeberg y
+`tools/release.py` hace todo eso y publica una versión en GitHub y
 Copr; `packaging/RELEASING.md` cuenta cómo.
 
 Uso
