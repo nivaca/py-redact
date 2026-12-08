@@ -4,6 +4,13 @@ Los cambios notables de py-redact. Las versiones publicadas, con sus
 ruedas, AppImages y RPM, están en
 [GitHub](https://github.com/nivaca/py-redact/releases).
 
+## Sin publicar
+
+- El guion de publicación (`tools/release.py`) pone la etiqueta con
+  nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
+  quien etiqueta, para que GitHub la muestre como verificada; los commits
+  conservan la suya.
+
 ## 1.0.12 — 2026-12-01
 
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya no
