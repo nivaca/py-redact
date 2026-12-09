@@ -165,7 +165,10 @@ módulo `venv` de su Python como paquete aparte (`python3.14-venv`).
 En macOS y en Linux, la orden `py-redact` se enlaza en `~/bin`, si esa
 carpeta existe, o si no en `~/.local/bin`. Los instaladores buscan
 `python3.14` y posteriores, y `python3`, y usan el primero que sea 3.14 o
-posterior; `--python` (o `-Python`) indica otro.
+posterior; `--python` (o `-Python`) indica otro. En macOS y en Linux,
+`install.sh` solo hace esa búsqueda, y luego ejecuta con ese Python
+`install/install.py`, que hace lo demás; `install.py` también puede
+ejecutarse solo con un Python 3.14 o posterior.
 
 ### Una AppImage (cualquier Linux)
 
@@ -265,8 +268,8 @@ archivos"), y pueden borrarse también si no se quieren.
 Qué hay dónde
 -------------
 
-    install/                los instaladores: install.sh (Linux, macOS),
-                            install.bat e install.ps1 (Windows)
+    install/                los instaladores: install.sh, que ejecuta install.py
+                            (Linux, macOS), install.bat e install.ps1 (Windows)
     src/py_redact/          el programa (véase "Cómo funciona")
       locale/es.xml         el español de la ventana
       icons/                su icono, en todos los tamaños, y los de la barra

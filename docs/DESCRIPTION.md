@@ -7,7 +7,7 @@ is filled with a colour, or left empty, with a text over it if wanted.
 Nicolas Vaughan made it in November 2026, in a few days, as a companion
 to two other PDF programs of his, py-foliation (the page labels of a PDF)
 and py-imposition (imposition for printing), from which it took its shape.
-Here I explain how it was made, in thirteen stages.
+Here I explain how it was made, in fourteen stages.
 
 It is free software, under the GNU General Public License, version 3 or
 later. The redaction is done by PyMuPDF (GNU AGPL 3) and the window by
@@ -334,10 +334,37 @@ test now makes its folders under `/tmp`. The tests on Windows and macOS run
 only when I start them by hand, and the Spanish texts say «línea de
 comandos» for the command line.
 
+14. The installer in Python
+---------------------------
+
+My other projects install from their source with a script in Python, and I
+wanted the same here. The installer for Linux and macOS was a bash script
+of some 250 lines, and most of it was not really work for the shell: paths,
+a link, a menu entry, a property list for macOS. Only the search for a
+Python has to stay in the shell, because it happens before there is one. So
+`install/install.sh` is now short: it looks for a Python 3.14 or later with
+venv and pip, in the same places and the same order as before (or takes the
+one given with `--python`), says how to get one if there is none, and runs
+`install/install.py` with it, passing on every option as it came.
+`install.py` does the rest, `--uninstall` included.
+
+It had to do exactly what the old script did. I ran both, one after the
+other, in a home folder made for the test, with the libraries taken from a
+folder of wheels instead of PyPI and stubs in place of the tools that touch
+the desktop, and compared what each left: the same files, modes and links,
+the same files in the environment, the same output. This was done for a
+first installation, an update, an installation with a file or a foreign
+link already in the place of the command, another with `XDG_DATA_HOME` set,
+the uninstallation, and a Python given with `--python`. Only `--help`
+changed, now written by argparse; and since `install.py` needs a Python to
+run, `--help` and `--uninstall` now need one too. New tests check the
+folders it chooses, the link, the menu entry, the application for macOS and
+what the uninstallation leaves.
+
 Testing
 -------
 
-The program has 122 tests. They run with `uv run python tools/test.py`,
+The program has 129 tests. They run with `uv run python tools/test.py`,
 each test file in a process of its own, all at once. The tests of the redaction make
 documents with text, pictures, annotations, form fields, rotated pages and
 passwords, redact them, and read the result: what was under a mark must be
@@ -365,5 +392,7 @@ the window as it should be on the three systems. They showed one more
 fault: on macOS, the menu bar called the program "Python", the program that
 really runs it; the name is now given to macOS before the window opens. The
 signing of a release is tested with a key made in the test. The RPM runs
-all the tests again with Fedora's own packages. The program has 32 files,
-around 5,500 lines.
+all the tests again with Fedora's own packages. The old and the new
+installer for Linux and macOS were compared side by side (stage 14). The
+program has 30 files of Python, around 5,300 lines, and its installer
+(`install/install.py`) some 340 more.

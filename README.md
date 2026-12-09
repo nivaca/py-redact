@@ -161,7 +161,10 @@ Python as a package of its own (`python3.14-venv`).
 On macOS and Linux, the command `py-redact` is linked in `~/bin`, if that
 folder exists, or else in `~/.local/bin`. The installers look for
 `python3.14` and later, and for `python3`, and use the first that is 3.14 or
-later; `--python` (or `-Python`) gives another one.
+later; `--python` (or `-Python`) gives another one. On macOS and Linux,
+`install.sh` does only this search, and then runs `install/install.py` with
+that Python, which does the rest; `install.py` can also be run by itself
+with a Python 3.14 or later.
 
 ### An AppImage (any Linux)
 
@@ -259,8 +262,8 @@ to be deleted too if they are not wanted.
 What is where
 -------------
 
-    install/                the installers: install.sh (Linux, macOS),
-                            install.bat and install.ps1 (Windows)
+    install/                the installers: install.sh, which runs install.py
+                            (Linux, macOS), install.bat and install.ps1 (Windows)
     src/py_redact/          the program (see "How it works")
       locale/es.xml         the Spanish of the window
       icons/                its icon, in every size, and those of the toolbar
