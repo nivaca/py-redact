@@ -1,4 +1,4 @@
-# py-redact 1.0.12: descripción
+# py-redact 1.0.13: descripción
 
 ## Análisis
 

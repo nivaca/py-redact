@@ -648,9 +648,13 @@ correr todas al construirse, con el Python y los paquetes de Fedora.
 Versión
 -------
 
-Esta es la versión 1.0.12 de py-redact. `py-redact --version` dice cuál está
+Esta es la versión 1.0.13 de py-redact. `py-redact --version` dice cuál está
 instalada.
 
+- 1.0.13:
+  - El instalador para Linux y macOS está en Python: `install/install.sh`
+    solo busca un Python 3.14 o posterior y corre `install/install.py`, que
+    hace lo demás, como antes.
 - 1.0.12:
   - Las versiones se publican solo en GitHub. Cada versión se deposita
     también en Zenodo, con un DOI. La publicación manda primero el RPM a

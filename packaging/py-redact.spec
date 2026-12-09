@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-redact
-Version:        1.0.12
+Version:        1.0.13
 Release:        1%{?dist}
 Summary:        Redact PDF documents: remove what lies under boxes drawn on their pages
 
@@ -76,6 +76,10 @@ export HOME="$PWD/check-home" PY_REDACT_CONFIG="$PWD/check-home/config" QT_QPA_P
 %{_datadir}/icons/hicolor/*/apps/py-redact.*
 
 %changelog
+* Wed Dec 09 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.0.13-1
+- Version 1.0.13: the installer for Linux and macOS in Python
+  (install/install.py); the tag made with the address of the signing key
+
 * Tue Dec 01 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.0.12-1
 - Version 1.0.12: released on GitHub only, sent to Copr before the tag; each
   release on Zenodo; the tests run in parallel

@@ -4,7 +4,7 @@ All notable changes to py-redact. The releases, with their wheels,
 AppImages and RPMs, are on
 [GitHub](https://github.com/nivaca/py-redact/releases).
 
-## Unreleased
+## 1.0.13 — 2026-12-09
 
 - The release script (`tools/release.py`) makes the tag with
   nicolasvaughan@proton.me, the address of the signing key, as the

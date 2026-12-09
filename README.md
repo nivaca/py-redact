@@ -627,8 +627,12 @@ Fedora's own Python and packages.
 Version
 -------
 
-This is py-redact 1.0.12. `py-redact --version` says which one is installed.
+This is py-redact 1.0.13. `py-redact --version` says which one is installed.
 
+- 1.0.13:
+  - The installer for Linux and macOS is in Python: `install/install.sh`
+    only finds a Python 3.14 or later and runs `install/install.py`, which
+    does the rest, as before.
 - 1.0.12:
   - The releases are published on GitHub only. Each release is also
     deposited on Zenodo, with a DOI. The release sends the RPM to Copr
